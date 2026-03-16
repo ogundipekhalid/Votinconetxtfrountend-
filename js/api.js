@@ -1,6 +1,7 @@
 // API Configuration
 const API_CONFIG = {
-    BASE_URL: 'https://localhost:57481/api', // Change this to your API URL
+    BASE_URL: 'https://contestvotingsystem.onrender.com/api',
+    // BASE_URL: 'https://localhost:57481/api', // Change this to your API URL
     ENDPOINTS: {
         // User Endpoints https://localhost:57481/api/User/register
         REGISTER: '/User/register',
