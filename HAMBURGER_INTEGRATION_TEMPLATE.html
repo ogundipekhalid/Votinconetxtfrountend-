@@ -1,0 +1,146 @@
+<!-- 
+    HAMBURGER MENU INTEGRATION GUIDE
+    ================================
+    
+    This template shows how to integrate the responsive hamburger menu
+    toggle on any dashboard/admin page with a sidebar.
+    
+    Follow these 3 simple steps:
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template - Admin Page</title>
+    
+    <!-- STEP 1: Include both CSS files -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/hamburger.css">  <!-- New hamburger menu styles -->
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (unchanged) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <span class="sidebar-brand-icon">🎯</span>
+                    <span>Vote Hub</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="sidebar-menu-item active">
+                        <span class="sidebar-menu-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="contests.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">🏆</span>
+                        <span>My Contests</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="create-contest.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">➕</span>
+                        <span>Create Contest</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="payments.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">💰</span>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name" id="userNameDisplay">User</div>
+                    <div class="sidebar-user-email" id="userEmailDisplay">user@example.com</div>
+                </div>
+                <a href="#" id="logoutBtn" class="sidebar-menu-item" style="margin-top: 0.5rem;">
+                    <span class="sidebar-menu-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="top-header-left">
+                    <!-- STEP 2: Replace the old toggle button with this new hamburger button -->
+                    <button id="toggleSidebar" class="toggle-sidebar">
+                        <div class="hamburger">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </button>
+                    <h2>Page Title</h2>
+                </div>
+                <div class="top-header-right">
+                    <!-- Your content here -->
+                </div>
+            </div>
+
+            <div style="padding: 2rem;">
+                <div id="alertContainer"></div>
+                <!-- Your page content here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3: Include JavaScript files in this order -->
+    <script src="../js/api.js"></script>
+    <script src="../js/sidebar.js"></script>      <!-- Handles hamburger toggle -->
+    <!-- Your page-specific script here -->
+</body>
+</html>
+
+<!--
+    INTEGRATION CHECKLIST:
+    =====================
+    
+    ✅ Added hamburger.css link in <head>
+    ✅ Replaced toggle button with hamburger structure (3 spans)
+    ✅ Made sure sidebar.js is loaded
+    
+    FEATURES:
+    =========
+    
+    • Hamburger icon animates to X when sidebar opens on mobile
+    • Smooth slide-in/out animation on mobile devices
+    • Backdrop overlay closes sidebar when clicked
+    • Responsive at 768px breakpoint
+    • Gradient orange button with hover effects
+    • Saves sidebar state in localStorage
+    
+    RESPONSIVE BREAKPOINTS:
+    ======================
+    
+    • Desktop (>768px): Always visible sidebar
+    • Tablet (768px): Toggle button appears, sidebar slides from left
+    • Mobile (480px): Optimized button size and spacing
+    
+    CUSTOMIZATION:
+    ==============
+    
+    All CSS is in: css/hamburger.css
+    All JS is in: js/sidebar.js
+    
+    To customize:
+    - Colors: Edit the .toggle-sidebar gradient in hamburger.css
+    - Animation speed: Change 0.35s to your preferred duration
+    - Sidebar width on mobile: Edit width: 80% in hamburger.css
+-->

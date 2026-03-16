@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Contestants - Contest Voting System</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <!-- <link rel="stylesheet" href="../css/hamburger.css"> -->
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <span class="sidebar-brand-icon">🎯</span>
+                    <span>Vote Hub</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="contests.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">🏆</span>
+                        <span>My Contests</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="create-contest.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">➕</span>
+                        <span>Create Contest</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="payments.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">💰</span>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name" id="userNameDisplay">User</div>
+                    <div class="sidebar-user-email" id="userEmailDisplay">user@example.com</div>
+                </div>
+                <a href="#" id="logoutBtn" class="sidebar-menu-item" style="margin-top: 0.5rem;">
+                    <span class="sidebar-menu-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="top-header-left">
+                    <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+                    <h2>Manage Contestants</h2>
+                </div>
+                <div class="top-header-right">
+                    <span style="color: var(--gray-color);">Welcome back, <strong id="topUserName"></strong>!</span>
+                </div>
+            </div>
+
+            <div style="padding: 2rem;">
+                <div class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h1 id="contestTitle">Manage Contestants</h1>
+                    <button class="btn btn-primary" onclick="openAddContestantModal()">Add Contestant</button>
+                </div>
+
+                <div id="alertContainer"></div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Loading contestants...</p>
+                </div>
+
+                <div id="contestantsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Contestant Modal -->
+    <div id="addContestantModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Contestant</h2>
+                <button class="modal-close" onclick="closeAddContestantModal()">&times;</button>
+            </div>
+            <form id="addContestantForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="contestantName">User contestant Name *</label>
+                    <input type="text" id="contestantName" class="form-control" required maxlength="200">
+                </div>
+
+                <div class="form-group">
+                    <label for="contestantDescription">Description *</label>
+                    <textarea id="contestantDescription" class="form-control" required maxlength="1000"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="contestantEmail">Email *</label>
+                    <input type="email" id="contestantEmail" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contestantImage">Image Banner</label>
+                    <input type="file" id="contestantImage" class="form-control" accept="image/*">
+                    <small class="form-text text-muted">Select an image file for the contestant.</small>
+                </div>
+
+                <div class="loading" id="modalLoading">
+                    <div class="spinner"></div>
+                    <p>Adding contestant...</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="addContestantBtn">
+                    Add Contestant
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/contestants.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const currentUser = Utils.getCurrentUser();
+                if (currentUser) {
+                    document.getElementById('userNameDisplay').textContent = currentUser.firstName || 'User';
+                    document.getElementById('userEmailDisplay').textContent = currentUser.email || 'user@example.com';
+                    document.getElementById('topUserName').textContent = currentUser.firstName || 'User';
+                }
+            } catch (error) {
+                console.error('Error loading user info:', error);
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('Are you sure you want to logout?')) {
+                    Utils.logout();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+    <!-- Add Contestant Modal -->
+    <div id="addContestantModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Contestant</h2>
+                <button class="modal-close" onclick="closeAddContestantModal()">&times;</button>
+            </div>
+            <form id="addContestantForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="contestantName">Name *</label>
+                    <input type="text" id="contestantName" class="form-control" required maxlength="200">
+                </div>
+
+                <div class="form-group">
+                    <label for="contestantDescription">Description *</label>
+                    <textarea id="contestantDescription" class="form-control" required maxlength="1000"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="contestantEmail">Email *</label>
+                    <input type="email" id="contestantEmail" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contestantImage">Image Banner</label>
+                    <input type="file" id="contestantImage" class="form-control" accept="image/*">
+                    <small class="form-text text-muted">Select an image file for the contestant.</small>
+                </div>
+
+                <div class="loading" id="modalLoading">
+                    <div class="spinner"></div>
+                    <p>Adding contestant...</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="addContestantBtn">
+                    Add Contestant
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Contest Voting System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/contestants.js"></script>
+</body>
+</html>

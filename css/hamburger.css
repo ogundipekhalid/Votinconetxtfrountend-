@@ -1,0 +1,142 @@
+/* ========== HAMBURGER MENU TOGGLE STYLES ========== */
+
+/* Enhanced Toggle Sidebar Button */
+.toggle-sidebar {
+    background: linear-gradient(135deg, #ff9966 0%, #ff8855 100%);
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0.75rem;
+    display: flex;
+    width: 50px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(255, 153, 102, 0.3);
+    position: relative;
+}
+
+.toggle-sidebar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(255, 153, 102, 0.4);
+}
+
+.toggle-sidebar:active {
+    transform: scale(0.95);
+}
+
+/* Hamburger Menu Icon - Pure CSS */
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.hamburger span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hamburger span:nth-child(1) {
+    transform-origin: 5px 5px;
+}
+
+.hamburger span:nth-child(2) {
+    opacity: 1;
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hamburger span:nth-child(3) {
+    transform-origin: 5px -10px;
+}
+
+/* Hamburger transformed to X icon when active */
+.toggle-sidebar.active .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.toggle-sidebar.active .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+.toggle-sidebar.active .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Sidebar Backdrop for Mobile */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+.sidebar-backdrop.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Mobile Responsive Sidebar */
+@media (max-width: 768px) {
+    .toggle-sidebar {
+        display: flex;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        z-index: 999;
+        transform: translateX(-100%);
+        background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+    }
+
+    .sidebar.collapsed {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .main-content.sidebar-collapsed {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .toggle-sidebar {
+        width: 45px;
+        height: 45px;
+        padding: 0.6rem;
+    }
+
+    .hamburger span {
+        width: 20px;
+        height: 2.5px;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-width: none;
+    }
+}

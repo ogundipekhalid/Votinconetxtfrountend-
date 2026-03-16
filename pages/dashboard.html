@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Contest Voting System</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/hamburger.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <span class="sidebar-brand-icon">🎯</span>
+                    <span>Vote Hub</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="sidebar-menu-item active">
+                        <span class="sidebar-menu-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="contests.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">🏆</span>
+                        <span>My Contests</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="create-contest.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">➕</span>
+                        <span>Create Contest</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="payments.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">💰</span>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name" id="userNameDisplay">User</div>
+                    <div class="sidebar-user-email" id="userEmailDisplay">user@example.com</div>
+                </div>
+                <a href="#" id="logoutBtn" class="sidebar-menu-item" style="margin-top: 0.5rem;">
+                    <span class="sidebar-menu-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="top-header-left">
+                    <button id="toggleSidebar" class="toggle-sidebar">
+                        <div class="hamburger">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </button>
+                    <h2>Dashboard</h2>
+                </div>
+                <div class="top-header-right">
+                    <span style="color: var(--gray-color);">Welcome back, <strong id="topUserName"></strong>!</span>
+                </div>
+            </div>
+
+            <div style="padding: 2rem;">
+                <div id="alertContainer"></div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Loading dashboard data...</p>
+                </div>
+
+                <div id="dashboardContent">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Contests</h3>
+                            <div class="stat-value" id="totalContests">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Active Contests</h3>
+                            <div class="stat-value" id="activeContests">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Contestants</h3>
+                            <div class="stat-value" id="totalContestants">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Votes</h3>
+                            <div class="stat-value" id="totalVotes">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Revenue</h3>
+                            <div class="stat-value" id="totalRevenue">₦0</div>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Revenue Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>📈 Monthly Revenue Report</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="monthlyRevenueChartContainer" style="position: relative; width: 100%; height: 400px; display: block;">
+                                <canvas id="monthlyRevenueChart" style="display: block; width: 100% !important; height: 100% !important;"></canvas>
+                            </div>
+                            <div id="chartLoading" class="text-center" style="display: none;">
+                                <p>Loading chart data...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Votes -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>🗳️ Recent Votes</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentVotesContainer">
+                                <p class="text-center">No recent votes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>⚡ Quick Actions</h3>
+                        </div>
+                        <div class="card-body" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="contests.html" class="btn btn-primary">🏆 View All Contests</a>
+                            <a href="create-contest.html" class="btn btn-success">➕ Create New Contest</a>
+                            <a href="payments.html" class="btn btn-primary">💰 View Payments</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script>
+        // Display user info on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const currentUser = Utils.getCurrentUser();
+                if (currentUser) {
+                    document.getElementById('userNameDisplay').textContent = currentUser.firstName || 'User';
+                    document.getElementById('userEmailDisplay').textContent = currentUser.email || 'user@example.com';
+                    document.getElementById('topUserName').textContent = currentUser.firstName || 'User';
+                    document.getElementById('userName').textContent = currentUser.firstName || 'User';
+                }
+            } catch (error) {
+                console.error('Error loading user info:', error);
+            }
+
+            // Logout handler
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('Are you sure you want to logout?')) {
+                    Utils.logout();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

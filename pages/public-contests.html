@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Now - Contest Voting System</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .public-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .public-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .contest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contest-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .contest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .contest-card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .contest-card-body {
+            padding: 1.5rem;
+        }
+
+        .contestants-list {
+            margin-top: 1.5rem;
+        }
+
+        .contestant-item {
+            background: var(--light-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .contestant-item h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .contestant-item p {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .vote-button {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            transition: background 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .vote-button:hover {
+            background: #27ae60;
+        }
+
+        .copy-link-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .copy-link-btn:hover {
+            background: #8e44ad;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>Contest Voting System</h2>
+            </div>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="login.html">Login/Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="public-header">
+        <div class="container">
+            <h1>Vote for Your Favorite Contestant</h1>
+            <p>Browse active contests and cast your votes</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="alertContainer"></div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading contests...</p>
+        </div>
+
+        <div id="contestsContainer" class="contest-grid"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Contest Voting System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script>
+        // Public contests page handler
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPublicContests();
+        });
+
+        async function loadPublicContests() {
+            try {
+                Utils.showLoading('loading');
+
+                // Fetch all public contests
+                const response = await ContestAPI.getAllContests();
+
+                if (response.success) {
+                    displayPublicContests(response.data);
+                } else {
+                    Utils.showAlert(response.message || 'Failed to load contests', 'error', 'alertContainer');
+                }
+
+            } catch (error) {
+                console.error('Load contests error:', error);
+                Utils.showAlert('Error loading contests', 'error', 'alertContainer');
+            } finally {
+                Utils.hideLoading('loading');
+            }
+        }
+
+        function displayPublicContests(contests) {
+            const container = document.getElementById('contestsContainer');
+
+            if (!contests || contests.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <p>No active contests available at the moment.</p>
+                        <p>Check back later!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+
+            contests.forEach(contest => {
+                // Filter only active contests
+                if (!contest.isActive) return;
+
+                const card = document.createElement('div');
+                card.className = 'contest-card';
+
+                const contestantsHtml = contest.contestants && contest.contestants.length > 0
+                    ? contest.contestants.map(contestant => {
+                        const votingUrl = `${window.location.origin}/pages/vote.html?link=${contestant.uniqueVotingLink}`;
+                        return `
+                            <div class="contestant-item">
+                                ${contestant.imageUrl ? `<img src="${contestant.imageUrl}" alt="${contestant.name}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 0.5rem;">` : ''}
+                                <h4>${contestant.name}</h4>
+                                <p>${contestant.description}</p>
+                                <p><strong>Votes:</strong> ${contestant.totalVotes.toLocaleString()}</p>
+                                <p><strong>Single Vote:</strong> ${Utils.formatCurrency(contest.singleVotePrice)}</p>
+                                <p><strong>Premium Vote:</strong> ${Utils.formatCurrency(contest.premiumVotePrice)}</p>
+                                <button class="vote-button" onclick="goToVote('${votingUrl}')">Vote Now</button>
+                                <button class="copy-link-btn" onclick="copyContestantLink('${votingUrl}')">Copy Link</button>
+                            </div>
+                        `;
+                    }).join('')
+                    : '<p style="text-align: center; color: #999;">No contestants yet</p>';
+
+                card.innerHTML = `
+                    <div class="contest-card-header">
+                        <h3>${contest.title}</h3>
+                    </div>
+                    <div class="contest-card-body">
+                        <p>${contest.description}</p>
+                        <div style="margin: 1rem 0; font-size: 0.9rem; color: #666;">
+                            <strong>Duration:</strong> ${Utils.formatDate(contest.startDate)} - ${Utils.formatDate(contest.endDate)}<br>
+                            <strong>Total Contestants:</strong> ${contest.totalContestants}<br>
+                            <strong>Total Votes:</strong> ${contest.totalVotes.toLocaleString()}
+                        </div>
+                        <div class="contestants-list">
+                            ${contestantsHtml}
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function goToVote(url) {
+            window.location.href = url;
+        }
+
+        function copyContestantLink(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                Utils.showAlert('Voting link copied to clipboard!', 'success', 'alertContainer');
+            }).catch(err => {
+                console.error('Copy failed:', err);
+                Utils.showAlert('Failed to copy link', 'error', 'alertContainer');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Contest - Contest Voting System</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/hamburger.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <span class="sidebar-brand-icon">🎯</span>
+                    <span>Vote Hub</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="contests.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">🏆</span>
+                        <span>My Contests</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="create-contest.html" class="sidebar-menu-item active">
+                        <span class="sidebar-menu-icon">➕</span>
+                        <span>Create Contest</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="payments.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">💰</span>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name" id="userNameDisplay">User</div>
+                    <div class="sidebar-user-email" id="userEmailDisplay">user@example.com</div>
+                </div>
+                <a href="#" id="logoutBtn" class="sidebar-menu-item" style="margin-top: 0.5rem;">
+                    <span class="sidebar-menu-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="top-header-left">
+                    <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+                    <h2>➕ Create Contest</h2>
+                </div>
+            </div>
+
+            <div style="padding: 2rem;">
+                <div class="form-container" style="max-width: 600px; margin: 0 auto;">
+                    <div class="form-header">
+                        <h1>Create New Contest</h1>
+                        <p>Set up your voting contest</p>
+                    </div>
+
+                    <div id="alertContainer"></div>
+
+                    <form id="createContestForm">
+                        <div class="form-group">
+                            <label for="title">Contest Title *</label>
+                            <input type="text" id="title" class="form-control" required maxlength="200">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description *</label>
+                            <textarea id="description" class="form-control" required maxlength="1000"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="startDate">Start Date *</label>
+                            <input type="datetime-local" id="startDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endDate">End Date *</label>
+                            <input type="datetime-local" id="endDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Payment Options *</label>
+                            <p style="font-size: 0.9rem; color: var(--gray-color); margin-bottom: 1rem;">Select at least one payment option. Check the box to enable each type.</p>
+
+                            <div class="payment-option-container">
+                                <div class="payment-option">
+                                    <label style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                        <input type="checkbox" id="enableSingle" class="payment-type-checkbox" value="Single" style="margin-right: 0.5rem;">
+                                        <span style="font-weight: bold;">Single Vote</span>
+                                    </label>
+                                    <div id="singleFields" style="display: none; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                                        <div class="form-group" style="margin-bottom: 1rem;">
+                                            <label for="singleVotePrice">Price (₦) *</label>
+                                            <input type="number" id="singleVotePrice" class="form-control" min="0.01" step="0.01">
+                                        </div>
+                                        <small style="color: var(--gray-color);">Gives 1 vote</small>
+                                    </div>
+                                </div>
+
+                                <div class="payment-option">
+                                    <label style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                        <input type="checkbox" id="enableBasic" class="payment-type-checkbox" value="Basic" style="margin-right: 0.5rem;">
+                                        <span style="font-weight: bold;">Basic Package</span>
+                                    </label>
+                                    <div id="basicFields" style="display: none; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                                        <div class="form-group" style="margin-bottom: 1rem;">
+                                            <label for="basicVotePrice">Price (₦) *</label>
+                                            <input type="number" id="basicVotePrice" class="form-control" min="0.01" step="0.01">
+                                        </div>
+                                        <div class="form-group" style="margin-bottom: 1rem;">
+                                            <label for="basicVoteMultiplier">Vote Multiplier *</label>
+                                            <input type="number" id="basicVoteMultiplier" class="form-control" value="5" min="2" step="1">
+                                            <small style="color: var(--gray-color);">Minimum is 2</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="payment-option">
+                                    <label style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                        <input type="checkbox" id="enablePremium" class="payment-type-checkbox" value="Premium" style="margin-right: 0.5rem;">
+                                        <span style="font-weight: bold;">Premium Package</span>
+                                    </label>
+                                    <div id="premiumFields" style="display: none; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                                        <div class="form-group" style="margin-bottom: 1rem;">
+                                            <label for="premiumVotePrice">Price (₦) *</label>
+                                            <input type="number" id="premiumVotePrice" class="form-control" min="0.01" step="0.01">
+                                        </div>
+                                        <div class="form-group" style="margin-bottom: 1rem;">
+                                            <label for="premiumVoteMultiplier">Vote Multiplier *</label>
+                                            <input type="number" id="premiumVoteMultiplier" class="form-control" value="10" min="2" step="1">
+                                            <small style="color: var(--gray-color);">Minimum is 2</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="maxVotesPerIP">Max Votes Per IP (0 = Unlimited)</label>
+                            <input type="number" id="maxVotesPerIP" class="form-control" min="0" value="0">
+                        </div>
+
+                        <div class="loading" id="loading">
+                            <div class="spinner"></div>
+                            <p>Creating contest...</p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" id="createBtn">
+                            ✅ Create Contest
+                        </button>
+
+                        <a href="contests.html" class="btn btn-secondary btn-block mt-2">
+                            ❌ Cancel
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/create-contest.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const currentUser = Utils.getCurrentUser();
+                if (currentUser) {
+                    document.getElementById('userNameDisplay').textContent = currentUser.firstName || 'User';
+                    document.getElementById('userEmailDisplay').textContent = currentUser.email || 'user@example.com';
+                }
+            } catch (error) {
+                console.error('Error loading user info:', error);
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('Are you sure you want to logout?')) {
+                    Utils.logout();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

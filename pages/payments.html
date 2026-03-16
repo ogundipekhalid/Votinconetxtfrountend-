@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment History - Contest Voting System</title>
+    <link rel="stylesheet" href="../css/styles.css">
+            <link rel="stylesheet" href="../css/hamburger.css">
+
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <span class="sidebar-brand-icon">🎯</span>
+                    <span>Vote Hub</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="contests.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">🏆</span>
+                        <span>My Contests</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="create-contest.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">➕</span>
+                        <span>Create Contest</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="payments.html" class="sidebar-menu-item active">
+                        <span class="sidebar-menu-icon">💰</span>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="sidebar-menu-item">
+                        <span class="sidebar-menu-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name" id="userNameDisplay">User</div>
+                    <div class="sidebar-user-email" id="userEmailDisplay">user@example.com</div>
+                </div>
+                <a href="#" id="logoutBtn" class="sidebar-menu-item" style="margin-top: 0.5rem;">
+                    <span class="sidebar-menu-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="top-header-left">
+                    <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+                    <h2>Payment History</h2>
+                </div>
+                <div class="top-header-right">
+                    <span style="color: var(--gray-color);">Welcome back, <strong id="topUserName"></strong>!</span>
+                </div>
+            </div>
+
+            <div style="padding: 2rem;">
+                <div id="alertContainer"></div>
+
+                <div class="dashboard-header">
+                    <div>
+                        <p id="contestTitle" style="color: var(--gray-color); margin-bottom: 1rem;">Contest: --</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <label for="contestSelect" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Select Contest:</label>
+                    <select id="contestSelect" class="form-control" style="width: 300px;">
+                        <option value="">-- Select a contest --</option>
+                    </select>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Loading payment history...</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3>Payment Transactions</h3>
+                        <button id="exportBtn" class="btn btn-secondary" style="display: none;">Export CSV</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="paymentsContainer">
+                            <p class="text-center">Select a contest to view payment history</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="summaryCard" style="display: none;">
+                    <div class="card-header">
+                        <h3>Summary</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div>
+                                <strong>Total Transactions:</strong>
+                                <p id="totalTransactions" style="font-size: 1.5rem; color: var(--primary-color);">0</p>
+                            </div>
+                            <div>
+                                <strong>Total Revenue:</strong>
+                                <p id="totalRevenue" style="font-size: 1.5rem; color: var(--success-color);">₦0</p>
+                            </div>
+                            <div>
+                                <strong>Successful Payments:</strong>
+                                <p id="successfulPayments" style="font-size: 1.5rem; color: var(--primary-color);">0</p>
+                            </div>
+                            <div>
+                                <strong>Failed Payments:</strong>
+                                <p id="failedPayments" style="font-size: 1.5rem; color: var(--danger-color);">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/payments.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const currentUser = Utils.getCurrentUser();
+                if (currentUser) {
+                    document.getElementById('userNameDisplay').textContent = currentUser.firstName || 'User';
+                    document.getElementById('userEmailDisplay').textContent = currentUser.email || 'user@example.com';
+                    document.getElementById('topUserName').textContent = currentUser.firstName || 'User';
+                }
+            } catch (error) {
+                console.error('Error loading user info:', error);
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('Are you sure you want to logout?')) {
+                    Utils.logout();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
